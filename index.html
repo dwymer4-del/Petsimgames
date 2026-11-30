@@ -14,6 +14,36 @@ header{position:absolute;top:12px;left:12px;right:12px;display:flex;align-items:
 .overlay{position:absolute;inset:0;background:#0717239c;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:15px}.overlay.open{display:flex}.modal{width:min(540px,95vw);max-height:83vh;overflow:auto;background:linear-gradient(155deg,#8656ed,#4b2ba8 32%,#302079 72%,#27195f);border:3px solid #bba0ff;border-radius:25px;padding:17px;box-shadow:0 7px 0 #1d124c,0 20px 70px #020c15aa}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.head h2{margin:0;font-size:21px}.close{border:0;background:#e4777e;color:white;border-radius:12px;padding:7px 12px;font-weight:1000;font-size:18px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.card{background:linear-gradient(160deg,#ffffff26,#ffffff0b);border:2px solid #ffffff40;border-radius:18px;padding:12px;text-align:center;box-shadow:inset 0 2px 0 #ffffff20,0 5px 0 #24165f44}.card .emoji{font-size:40px}.card h3{font-size:14px;margin:5px 0}.card p{font-size:11px;color:#c5dce7;margin:5px}.card button{background:linear-gradient(#9effdc,#43d59d);color:#164a36;border:2px solid #c8ffe8;border-radius:11px;padding:9px 12px;font-weight:1000;margin-top:5px;box-shadow:0 3px #208c68;text-shadow:0 1px #d8fff0}.rare{border-color:#71c8ff;background:linear-gradient(160deg,#43a5ef55,#fff1)}.epic{border-color:#ff80d5;background:linear-gradient(160deg,#d83bb955,#fff1)}.legendary{border-color:#ffd66c;background:linear-gradient(160deg,#f6b93255,#fff1)}.mythic{border-color:#ff9277;background:linear-gradient(160deg,#ff663855,#fff1)}.secret{border-color:#7df6ef;background:linear-gradient(160deg,#2cd6d255,#fff1)}.pill{font-size:9px;background:#ffffff20;border-radius:20px;padding:4px 7px;letter-spacing:1px}.hatch{text-align:center;padding:12px}.eggBig{font-size:90px;animation:wiggle .3s infinite alternate}@keyframes wiggle{to{transform:rotate(9deg)}}.reveal{font-size:65px}.note{font-size:12px;color:#b9d5e2;text-align:center}
 @media(max-width:500px){.brand b{font-size:16px}.brand{padding:7px 10px}.currency{min-width:65px;padding:7px}.currency strong{font-size:14px}.menuBtn{width:48px;height:49px;border-radius:14px}.menuBtn i{font-size:19px}.leftmenu{left:7px;gap:6px}.rightmenu{right:7px;gap:6px}.bottom{bottom:12px;gap:5px}.tap{padding:12px 15px;font-size:14px}.quick{padding:10px}.dpad{grid-template:repeat(3,35px)/repeat(3,35px);left:8px;bottom:12px}.petbubbles{bottom:75px}.location{top:72px}}
 @media(min-width:760px){.dpad{display:none}.bottom{bottom:22px}.petbubbles{bottom:24px;left:auto;right:24px;transform:none}}
+</style><style id="simulator-style-overhaul">
+/* Eggbound: bold toy-simulator presentation */
+html,body{background:#64b4ff!important}
+.brand{background:linear-gradient(145deg,#8a5af0,#4e2cb3)!important;border:2px solid #d6c3ff!important;box-shadow:0 5px 0 #2b176a,0 12px 25px #25104c66!important}
+.brand small{color:#e6d8ff!important}.brand b{font-size:21px!important;text-shadow:0 2px 3px #301369}
+.currency{background:linear-gradient(160deg,#8a5af0,#4827a9)!important;border:2px solid #c8b2ff!important;box-shadow:0 4px 0 #291764!important;color:#fff!important}
+.currency strong{font-size:18px!important;text-shadow:0 2px #32116e}
+.location{background:linear-gradient(90deg,#16a88b,#1483b8)!important;border:2px solid #b9ffeb!important;box-shadow:0 4px 0 #0c4e66!important;color:#fff!important;font-weight:1000}
+.menuBtn{background:linear-gradient(155deg,#a26aff,#5732c6)!important;border:2px solid #d7c2ff!important;box-shadow:0 4px 0 #301a79,0 8px 16px #1a0b4766!important;color:#fff!important;text-shadow:0 2px 2px #31106b!important}
+.menuBtn i{filter:drop-shadow(0 2px 1px #30106b);font-size:24px!important}
+.quick{background:linear-gradient(155deg,#a26aff,#5732c6)!important;border:2px solid #d7c2ff!important;box-shadow:0 4px 0 #301a79!important}
+.tap{transform:scale(1.08);border:3px solid #fff3b5!important;background:linear-gradient(140deg,#fff16b,#ffb72e,#ff783b)!important;box-shadow:0 6px 0 #a34517,0 12px 26px #381a4f77!important}
+.overlay{background:#120735b8!important;backdrop-filter:blur(12px)!important}
+.modal{background:linear-gradient(145deg,#7c4ee5 0%,#552ab8 45%,#321b78 100%)!important;border:3px solid #c9b0ff!important;border-radius:26px!important;box-shadow:0 8px 0 #1c104b,0 25px 80px #08041cbb!important}
+.head h2{font-size:24px!important;text-shadow:0 3px 2px #32116f}
+.close{background:linear-gradient(#ff717d,#e72750)!important;border:2px solid #ffc0cc!important;box-shadow:0 3px #8f1836!important}
+.card{background:linear-gradient(155deg,#ffffff27,#ffffff0c)!important;border:2px solid #ffffff40!important;border-radius:20px!important;box-shadow:inset 0 2px #ffffff22,0 5px 0 #21105755!important}
+.card h3{font-size:15px!important;text-shadow:0 2px 2px #260c5d}
+.card .emoji{filter:drop-shadow(0 3px 2px #16083166);font-size:46px!important}
+.card p{color:#f0e6ff!important;font-weight:900}
+.card button{background:linear-gradient(#a8ffda,#45d9a2)!important;border:2px solid #d6ffef!important;box-shadow:0 4px #16865f!important;border-radius:12px!important;font-weight:1000!important}
+.card.rare{background:linear-gradient(145deg,#28a7ff55,#fff1)!important;border-color:#67d2ff!important}
+.card.epic{background:linear-gradient(145deg,#f13cc255,#fff1)!important;border-color:#ff9cde!important}
+.card.legendary{background:linear-gradient(145deg,#ffbd2f66,#fff1)!important;border-color:#ffe17a!important}
+.card.mythic{background:linear-gradient(145deg,#ff654866,#fff1)!important;border-color:#ffab89!important}
+.card.secret{background:linear-gradient(145deg,#27e5d866,#fff1)!important;border-color:#a2fff6!important}
+.pill{background:#17083e88!important;border:1px solid #ffffff55!important;color:#fff!important;font-weight:1000}
+.bubble{background:linear-gradient(145deg,#9a68ff,#4826a7)!important;border:2px solid #d5bfff!important;box-shadow:0 4px #271460!important}
+.toast{background:linear-gradient(145deg,#8d5af2,#43229b)!important;border:2px solid #c7fff0!important;box-shadow:0 4px #211055!important}
+@media(max-width:500px){.brand b{font-size:18px!important}.menuBtn{width:51px!important;height:52px!important}.modal{padding:13px!important}.card{padding:9px!important}}
 </style></head><body><div id="scene"><canvas id="c"></canvas></div>
 <header><div class="brand"><small>HATCH • EXPLORE • GROW</small><b>🥚 EGGB OUND</b></div><div class="wallet"><div class="currency">🪙 COINS<strong id="coins">0</strong></div><div class="currency">✨ BOOST<strong id="boost">1x</strong></div></div></header>
 <div class="location" id="zone">🌱 WILDFLOWER GLADE</div>
