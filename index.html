@@ -2,25 +2,25 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#65d94d"><title>Eggbound — Tap, Hatch, Grow!</title>
 <style>
 /* Eggbound 3D simulator presentation */
-body{background:#42d7ff;text-shadow:none;color:#fff;overflow-x:hidden}
+body{background:#182333;text-shadow:none;color:#fff;overflow:hidden;font-family:Arial,Helvetica,sans-serif}
 .top{position:absolute;top:10px;left:10px;z-index:5;display:grid;gap:7px;justify-content:start;padding:0}
-.stat{background:linear-gradient(180deg,#3b99ff,#1768db);border:3px solid #b9eaff;border-radius:13px;box-shadow:0 4px 0 #1546a3;color:white;min-width:108px;text-align:left;padding:6px 10px;text-shadow:0 2px #174b9c}
+.stat{background:linear-gradient(180deg,#263b59,#14253d);border:2px solid #506b91;border-radius:10px;box-shadow:0 4px 0 #0b1422;color:white;min-width:108px;text-align:left;padding:6px 10px;text-shadow:0 2px #101a2c}
 .stat small{color:#d6f4ff;font-size:11px;font-weight:900}.stat b{font-size:17px}
 .game{display:block;margin:0;padding:0;max-width:none}.side,.quickbar,.bottom{display:none}
-.scene{height:100dvh;min-height:570px;width:100%;border:0;border-radius:0;overflow:hidden;position:relative;background:linear-gradient(#59caff,#b5f3ff);box-shadow:none}
+.scene{height:100dvh;min-height:570px;width:100%;border:0;border-radius:0;overflow:hidden;position:relative;background:linear-gradient(#293c58,#607d8b);box-shadow:none}
 #world3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
 .scene .sun,.scene .cloud,.scene .island,.scene .tree,.scene .rock,.scene .egg,.scene .followers{display:none}
-#islandLabel{position:absolute;top:13px;left:50%;transform:translateX(-50%);bottom:auto;background:#1989e9;border:3px solid #e7fbff;border-radius:12px;padding:8px 16px;color:white;box-shadow:0 4px #1258ad;z-index:4}
-.gamehud{position:absolute;z-index:4;right:10px;top:12px;width:min(245px,43vw);max-height:47vh;overflow:auto;background:#eafaff;border:4px solid #fff;border-radius:14px;color:#21517b;box-shadow:0 5px #5596d0}
+#islandLabel{position:absolute;top:13px;left:50%;transform:translateX(-50%);bottom:auto;background:#263d5c;border:2px solid #8298b4;border-radius:12px;padding:8px 16px;color:white;box-shadow:0 4px #1258ad;z-index:4}
+.gamehud{position:absolute;z-index:4;right:10px;top:12px;width:min(245px,43vw);max-height:47vh;overflow:auto;background:#17263b;border:3px solid #526d91;border-radius:12px;color:#e5f0ff;box-shadow:0 5px #0b1422}
 .gamehud h3{margin:0;background:linear-gradient(#55b8ff,#167fe7);padding:8px;color:#fff;text-align:center;font-size:16px;border-bottom:3px solid #fff}
-.quest{background:white;margin:7px;padding:7px;border:2px solid #b3e6ff;border-radius:10px;font-size:11px;color:#2670ad}
-.quest strong{display:block;background:#248be8;color:white;border-radius:6px;padding:5px;text-align:center;margin-bottom:5px}
+.quest{background:#263b57;margin:7px;padding:7px;border:1px solid #516b8c;border-radius:8px;font-size:11px;color:#e2eeff}
+.quest strong{display:block;background:#355d91;color:white;border-radius:6px;padding:5px;text-align:center;margin-bottom:5px}
 .qbar{height:15px;background:#e5f0f7;border-radius:8px;overflow:hidden;border:1px solid #b4d4e8}.qbar span{display:block;height:100%;width:0;background:linear-gradient(#76f85b,#31c834)}
 .left-actions{position:absolute;z-index:4;left:10px;bottom:17px;display:flex;flex-direction:column;gap:7px}
-.left-actions button{border-radius:13px;padding:9px 12px;min-width:85px;font-size:12px;border:3px solid #fff;background:linear-gradient(#51bdff,#1680e7);box-shadow:0 4px #1159ac;text-align:center}
+.left-actions button{border-radius:13px;padding:9px 12px;min-width:85px;font-size:12px;border:3px solid #fff;background:linear-gradient(#425f88,#263c5c);box-shadow:0 4px #111d30;text-align:center}
 .right-actions{position:absolute;z-index:4;right:10px;bottom:14px;display:flex;flex-direction:column;gap:8px}
-.right-actions button{border-radius:14px;padding:10px 12px;font-size:12px;border:3px solid #fff;background:linear-gradient(#63df56,#24aa31);box-shadow:0 4px #167525;min-width:100px}
-.tap-button{position:absolute;z-index:5;bottom:15px;left:50%;transform:translateX(-50%);border-radius:22px!important;width:94px;height:94px;font-size:30px!important;background:linear-gradient(#6dc9ff,#2186f5)!important;box-shadow:0 6px #1259b6!important;border:4px solid #fff!important}
+.right-actions button{border-radius:14px;padding:10px 12px;font-size:12px;border:3px solid #fff;background:linear-gradient(#438c61,#23553b);box-shadow:0 4px #142c20;min-width:100px}
+.tap-button{position:absolute;z-index:5;bottom:15px;left:50%;transform:translateX(-50%);border-radius:22px!important;width:94px;height:94px;font-size:30px!important;background:linear-gradient(#527fb5,#294c7d)!important;box-shadow:0 6px #142942!important;border:4px solid #fff!important}
 .tap-button:active{transform:translateX(-50%) scale(.93)}
 .mobilebar{position:absolute;bottom:118px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:5}
 .mobilebar button{padding:8px 10px;font-size:11px;border-radius:12px}
@@ -31,22 +31,22 @@ body{background:#42d7ff;text-shadow:none;color:#fff;overflow-x:hidden}
 <header class="top"><div class="stat"><small>🪙 COINS</small><b id="coins">0</b></div><div class="stat"><small>💚 EMERALDS</small><b id="emeralds">0</b></div><div class="stat"><small>✨ POWER</small><b id="power">1</b></div><div class="stat"><small>🔄 REBIRTHS</small><b id="rebirths">0</b></div></header>
 <div class="game"><nav class="side"><button class="green" onclick="openPanel('upgrades')">⚡<br>UPGRADES</button><button onclick="openPanel('pets')">🐾<br>PETS</button><button class="purple" onclick="openPanel('rebirth')">🔄<br>REBIRTH</button><button class="orange" onclick="openPanel('quests')">📜<br>QUESTS</button></nav><main class="scene" id="scene"><canvas id="world3d"></canvas><div id="islandLabel">🌿 MEADOW • STARTER WORLD</div><div class="gamehud"><h3>📜 QUESTS</h3><div class="quest"><strong>Tap to earn coins!</strong><div class="qbar"><span id="questtap"></span></div><small id="questtaptext">0 / 100</small></div><div class="quest"><strong>Hatch your first pet!</strong><div class="qbar"><span id="questhatch"></span></div><small id="questhatchtext">0 / 1</small></div><div class="quest"><strong>Rebirth and get stronger!</strong><div class="qbar"><span id="questrebirth"></span></div><small id="questrebirthtext">0 / 1</small></div></div><div class="left-actions"><button onclick="openPanel('upgrades')">🛒 SHOP</button><button onclick="openPanel('codes')">🎁 CODES</button><button onclick="openPanel('islands')">🌍 WORLDS</button></div><div class="right-actions"><button onclick="openPanel('rebirth')">🔄 REBIRTH</button><button onclick="openPanel('eggs')">🥚 HATCH EGGS</button><button onclick="openPanel('pets')">🐾 PETS</button></div><div class="mobilebar"><button onclick="equipBest()">⭐ EQUIP BEST</button><button onclick="openPanel('quests')">📜 QUESTS</button></div><button class="tap-button" onclick="tap(event)">👆</button></main><nav class="side"><button class="green" onclick="openPanel('eggs')">🥚<br>EGGS</button><button onclick="equipBest()">⭐<br>EQUIP BEST</button><button class="purple" onclick="openPanel('islands')">🏝️<br>WORLDS</button><button class="orange" onclick="openPanel('codes')">🎁<br>CODES</button></nav></div><div class="quickbar"><button onclick="openPanel('eggs')">🥚 Hatch</button><button onclick="openPanel('rebirth')">🔄 Rebirth</button><button onclick="openPanel('upgrades')">💚 Emerald Shop</button></div><section class="bottom"><div class="notice">🐾 Your equipped pets follow you and boost every tap!</div><div class="petsbar" id="petsbar"></div></section><div class="panel" id="panel" onclick="if(event.target===this)closePanel()"><div class="modal"><button class="close" onclick="closePanel()">✕</button><h2 id="title">Panel</h2><div id="content"></div></div></div><div class="toast" id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>
-(()=>{const canvas=document.getElementById('world3d');if(!canvas||!window.THREE)return;const THREE=window.THREE,scene=new THREE.Scene();scene.background=new THREE.Color('#72d8ff');scene.fog=new THREE.Fog('#72d8ff',35,95);
-const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,150);camera.position.set(0,11,25);camera.lookAt(0,2,0);
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-scene.add(new THREE.HemisphereLight(0xc8f4ff,0x5b8040,2.2));const sun=new THREE.DirectionalLight(0xffffff,2.5);sun.position.set(-10,20,10);sun.castShadow=true;scene.add(sun);
+(()=>{const canvas=document.getElementById('world3d');if(!canvas||!window.THREE)return;const THREE=window.THREE,scene=new THREE.Scene();scene.background=new THREE.Color('#27364d');scene.fog=new THREE.Fog('#27364d',32,78);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,150);camera.position.set(0,10,27);camera.lookAt(0,2.3,0);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.78;
+scene.add(new THREE.HemisphereLight(0x879bb8,0x26331e,.85));const sun=new THREE.DirectionalLight(0xffdfad,1.15);sun.position.set(-10,20,10);sun.castShadow=true;scene.add(sun);
 const mat=(color)=>new THREE.MeshStandardMaterial({color,roughness:.85});
 function box(x,y,z,w,h,d,color){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
 function sphere(x,y,z,r,color){let m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),mat(color));m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
 function cylinder(x,y,z,r1,r2,h,color,n=16){let m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,n),mat(color));m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
 function tree(x,z,s=1){cylinder(x,.8*s,z,.22*s,.35*s,1.6*s,'#87552e',8);let t=sphere(x,2*s,z,.95*s,'#38ba43');t.scale.y=1.2; sphere(x-.45*s,2.35*s,z+.15,.55*s,'#5bd54c');sphere(x+.45*s,2.3*s,z-.1,.55*s,'#43c33b')}
-function pedestal(x,z,emojiColor,eggColor){cylinder(x,.35,z,1.25,1.45,.7,'#b8c6d0',16);cylinder(x,.72,z,1.15,1.15,.15,'#e9f7ff',16);cylinder(x,1.0,z,.85,.95,.4,emojiColor,16);let egg=sphere(x,2.0,z,.68,eggColor);egg.scale.y=1.25;box(x,1.25,z,.4,.18,.4,'#ffffff')}
-const ground=box(0,-.5,0,50,1,50,'#46c943');ground.receiveShadow=true;box(0,-1.1,0,50,.6,50,'#9b693e');
+function pedestal(x,z,emojiColor,eggColor){cylinder(x,.35,z,1.25,1.45,.7,'#55677c',16);cylinder(x,.72,z,1.15,1.15,.15,'#a7b8c8',16);cylinder(x,1.0,z,.85,.95,.4,emojiColor,16);let egg=sphere(x,2.0,z,.68,eggColor);egg.scale.y=1.25;box(x,1.25,z,.4,.18,.4,'#ffffff')}
+const ground=box(0,-.5,0,50,1,50,'#386b36');ground.receiveShadow=true;box(0,-1.1,0,50,.6,50,'#46392d');\n// Chunky Roblox-inspired terrain rim and raised grassy ledges\nfor(let i=0;i<16;i++){let a=i*Math.PI/8,x=Math.cos(a)*22,z=Math.sin(a)*22;box(x,-.15,z,5,1.2,5,'#354d39')}for(let i=0;i<12;i++){let x=(i-6)*3.2;box(x,.05,-14,2.8,.5,2.8,'#547b43');box(x,.4,-14,2.4,.2,2.4,'#6a914f')}
 for(let i=0;i<26;i++){let x=(Math.random()-.5)*45,z=(Math.random()-.5)*45;if(Math.abs(x)<8&&z>-8&&z<7)continue;tree(x,z,.6+Math.random()*.6)}
 // spawn platform/path
-box(0,.02,5,18,.25,12,'#e8bd75');box(0,.18,5,16,.1,10,'#f4d58e');
-for(let x=-6;x<=6;x+=4){box(x,.25,1.8,1.8,.35,1.8,'#9bb4c9');cylinder(x,.75,1.8,1.15,1.05,.6,'#d9efff',16);cylinder(x,1.15,1.8,.8,.8,.2,'#53baff',16);let e=sphere(x,2.1,1.8,.62,'#ffe68b');e.scale.y=1.35}
-pedestal(-5,0,'#42a9ff','#ffde79');pedestal(0,0,'#7ce45a','#92eaff');pedestal(5,0,'#b16bff','#ffb3ed');
+box(0,.02,5,18,.25,12,'#665343');box(0,.18,5,16,.1,10,'#92785a');
+for(let x=-6;x<=6;x+=4){box(x,.25,1.8,1.8,.35,1.8,'#9bb4c9');cylinder(x,.75,1.8,1.15,1.05,.6,'#d9efff',16);cylinder(x,1.15,1.8,.8,.8,.2,'#446a91',16);let e=sphere(x,2.1,1.8,.62,'#ffe68b');e.scale.y=1.35}
+pedestal(-5,0,'#42a9ff','#d6a54c');pedestal(0,0,'#7ce45a','#72a9bd');pedestal(5,0,'#b16bff','#aa779f');
 for(let x of [-10,10]){cylinder(x,1.1,-4,1.2,1.2,2,'#9ba8bd',12);cylinder(x,2.2,-4,1.1,1.1,.2,'#62d6ff',12);let arch=box(x,4,-4,.4,4,.5,'#6c87d8');box(x+(x<0?1.8:-1.8),3.2,-4,.4,3,.5,'#6c87d8');box(x,5.7,-4,4,.5,.5,'#6c87d8');let portal=sphere(x,4,-4,1.4,'#ad7bff');portal.scale.set(1.1,1.6,.18);portal.material=new THREE.MeshStandardMaterial({color:'#b8a0ff',emissive:'#7348e8',emissiveIntensity:1.1})}
  // avatar stylized block Roblox-like
 const avatar=new THREE.Group();scene.add(avatar);avatar.position.set(0,0,9);
