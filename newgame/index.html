@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#8ce5ff">
+<title>Eggbound — New Build</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="game">
+  <div id="world"></div>
+  <div class="topbar">
+    <div class="brand"><span class="brand-mark">E</span><div><b>EGGBOUND</b><small>ADVENTURE</small></div></div>
+    <div class="currency"><span class="coin-icon"></span><b id="coins">0</b><span class="plus">+</span></div>
+    <button class="round-button" id="settings" aria-label="Settings">⚙</button>
+  </div>
+  <div class="left-stack">
+    <button class="nav-card active" data-panel="pets"><span class="nav-icon">✦</span><b>PETS</b></button>
+    <button class="nav-card" data-panel="eggs"><span class="nav-icon">◉</span><b>EGGS</b></button>
+    <button class="nav-card" data-panel="shop"><span class="nav-icon">▣</span><b>SHOP</b></button>
+  </div>
+  <div class="quest"><div class="quest-badge">!</div><div><b>FIRST STEPS</b><small>Tap the world to earn coins</small><div class="progress"><i id="progress"></i></div></div><strong id="quest-count">0/25</strong></div>
+  <div class="tap-hint">TAP ANYWHERE TO COLLECT</div>
+  <div class="bottom-hud"><button id="inventory"><span>▤</span><b>INVENTORY</b></button><div class="pet-slots"><div class="pet-slot empty">+</div><div class="pet-slot empty">+</div><div class="pet-slot empty">+</div></div><button id="worlds"><span>⌖</span><b>WORLDS</b></button></div>
+  <div class="panel" id="panel"><button class="close" id="close">×</button><h2 id="panel-title">Pets</h2><p id="panel-desc">Your companions will be here.</p><div id="panel-content"></div></div>
+  <div id="toast"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
