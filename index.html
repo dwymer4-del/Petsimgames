@@ -155,4 +155,22 @@ if(id===11){for(let i=0;i<3;i++){let tail=petMesh(g,new THREE_.SphereGeometry(.2
 if(id===12||id===13){body.material=material(id===12?'#5de0d7':'#d78cff');let glow=petMesh(g,new THREE_.SphereGeometry(.58,16,12),material(id===12?'#a4fff3':'#f4c1ff'),0,.6,0);glow.material.transparent=true;glow.material.opacity=.65;for(let i=0;i<4;i++){let orb=petMesh(g,new THREE_.SphereGeometry(.09,8,8),cream,Math.cos(i*1.57)*.5,1.35,Math.sin(i*1.57)*.5)}}
 return g}
 let followers=[],followerIds=[-1,-1,-1];for(let i=0;i<3;i++){let g=new THREE_.Group();scene.add(g);followers.push(g)}let clock=new THREE_.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);if(f||s){let dx=-Math.sin(yaw)*f+Math.cos(yaw)*s,dz=-Math.cos(yaw)*f-Math.sin(yaw)*s;let nx=player.position.x+dx*dt*6,nz=player.position.z+dz*dt*6;let blocked=solidObjects.some(o=>Math.hypot(nx-o.x,nz-o.z)<o.r+.42);if(!blocked){player.position.x=nx;player.position.z=nz;}player.rotation.y=Math.atan2(dx,dz);armL.rotation.x=Math.sin(t*9)*.35;armR.rotation.x=-Math.sin(t*9)*.35;legL.rotation.x=-Math.sin(t*9)*.3;legR.rotation.x=Math.sin(t*9)*.3}else{armL.rotation.x=armR.rotation.x=legL.rotation.x=legR.rotation.x=0}player.position.x=Math.max(-65,Math.min(65,player.position.x));player.position.z=Math.max(-65,Math.min(65,player.position.z));player.position.y=groundHeight(player.position.x,player.position.z)+.06;playerMarker.position.set(player.position.x,groundHeight(player.position.x,player.position.z)+.08,player.position.z);playerMarker.visible=true;let focus=new THREE_.Vector3(player.position.x,player.position.y+1.65,player.position.z),desired=new THREE_.Vector3(focus.x+Math.sin(yaw)*18,focus.y+9.0,focus.z+Math.cos(yaw)*18);camera.position.copy(desired);camera.lookAt(focus);positionEggTargets();state.team.forEach((p,i)=>{let g=followers[i],id=p.id??p;if(followerIds[i]!==id){g.clear();let model=buildPet(id);g.add(model);followerIds[i]=id}let a=t*1.15+i*2.1,fx=player.position.x+Math.cos(a)*(2+i*.5),fz=player.position.z+Math.sin(a)*(2+i*.5);g.position.set(fx,groundHeight(fx,fz)+.15+Math.sin(t*3+i)*.12,fz);g.visible=true;g.rotation.y=-a;g.scale.setScalar(1);g.children[0].rotation.y=Math.sin(t*2+i)*.12});for(let i=state.team.length;i<followers.length;i++)followers[i].visible=false;renderer.render(scene,camera)}animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});render();
-</script></body></html>
+</script>
+<style id="mobile-hud-layout-fix-v2">
+@media(max-width:600px){
+/* The projected egg hitboxes were visually covering the world. */
+.eggTapTarget{display:none!important;pointer-events:none!important}
+#nearEggPrompt{left:50%!important;bottom:clamp(150px,20vh,210px)!important;width:min(220px,calc(100vw - 150px))!important;max-width:none!important;padding:9px 10px!important;border-width:2px!important;border-radius:16px!important;font-size:14px!important;line-height:1.2!important;white-space:normal!important;box-shadow:0 4px #b65a16!important}
+#nearEggPrompt small{font-size:10px!important;margin-top:3px!important}
+.leftmenu,.rightmenu{top:43%!important;transform:translateY(-50%)!important;gap:5px!important}
+.menuBtn{width:46px!important;height:46px!important;font-size:9px!important;border-radius:13px!important;gap:0!important}
+.menuBtn i{font-size:18px!important}
+.brand{max-width:56vw!important}.brand small{font-size:8px!important;letter-spacing:1px!important}.brand b{font-size:15px!important}
+.currency{min-width:57px!important;padding:5px 6px!important;font-size:9px!important}.currency strong{font-size:14px!important}
+.location{top:68px!important;padding:6px 10px!important;font-size:9px!important}
+.bottom{bottom:8px!important;gap:4px!important}.quick{padding:8px 9px!important;font-size:10px!important;border-radius:14px!important}.tap{padding:10px 13px!important;font-size:13px!important;border-radius:18px!important;transform:none!important}
+.dpad{bottom:9px!important;left:8px!important;grid-template:repeat(3,31px)/repeat(3,31px)!important;gap:2px!important}.dpad button{font-size:16px!important;border-radius:9px!important}
+.petbubbles{bottom:72px!important}
+}
+</style>
+</body></html>
